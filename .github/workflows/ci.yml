@@ -1,0 +1,47 @@
+name: Java JNI CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Generate JNI headers
+        run: |
+          mkdir -p native-headers build/classes/java/main
+          javac -h native-headers \
+            -d build/classes/java/main \
+            src/main/java/ua/khpi/oop/kravets16/NativeCounter.java
+
+      - name: Build native library
+        # clang++ is part of the standard ubuntu-latest image.
+        run: |
+          mkdir -p build/native
+          clang++ -std=c++17 -shared -fPIC \
+            -I"$JAVA_HOME/include" \
+            -I"$JAVA_HOME/include/linux" \
+            -Inative-headers \
+            native/nativecount.cpp \
+            -o build/native/libnativecount.so
+
+      - name: Run tests
+        run: ./gradlew test
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: build/reports/tests/test
