@@ -9,7 +9,7 @@
 
 ## 1. Варіант
 
-**Номер варіанта: 7** (за правилом `V = ((N − 1) mod 15) + 1`).
+**Номер варіанта: 7** (за правилом `V = ((N - 1) mod 15) + 1`).
 
 **Тема варіанта: Підрахунок входжень значення.** Потрібно порахувати кількість
 входжень заданого числа в масиві цілих чисел.
@@ -173,8 +173,8 @@ clang++ -std=c++17 -shared -fPIC \
 | `javaImplementationCountsOccurrences` | коректність Java-реалізації |
 | `nativeImplementationCountsOccurrences` | коректність native-реалізації |
 | `javaAndNativeResultsAreEqual` | збіг результатів Java- і native-версій на 5 наборах даних |
-| `valueNotPresentReturnsZero` | значення відсутнє в масиві → 0 |
-| `emptyArrayReturnsZero` | **граничний випадок**: порожній масив → 0 |
+| `valueNotPresentReturnsZero` | значення відсутнє в масиві -> 0 |
+| `emptyArrayReturnsZero` | **граничний випадок**: порожній масив -> 0 |
 | `allElementsEqualValue` | усі елементи дорівнюють шуканому значенню |
 | `negativeValuesAreCounted` | коректний підрахунок від'ємних значень |
 
@@ -186,16 +186,16 @@ native-реалізацію, збіг результатів обох версі
 
 ## 7. Кроки workflow (GitHub Actions)
 
-Файл `.github/workflows/ci.yml`, тригери — `push` і `pull_request`,
-середовище — `ubuntu-latest`:
+Файл `.github/workflows/ci.yml`, тригери - `push` і `pull_request`,
+середовище - `ubuntu-latest`:
 
-1. **Checkout repository** — отримання коду (`actions/checkout@v4`).
-2. **Set up JDK** — встановлення Temurin JDK 21 (`actions/setup-java@v4`).
-3. **Generate JNI headers** — `javac -h` генерує заголовок із `NativeCounter.java`.
-4. **Build native library** — `clang++` збирає `libnativecount.so` у `build/native`.
-5. **Run tests** — `./gradlew test` компілює проєкт і запускає юніт-тести
+1. **Checkout repository** - отримання коду (`actions/checkout@v4`).
+2. **Set up JDK** - встановлення Temurin JDK 21 (`actions/setup-java@v4`).
+3. **Generate JNI headers** - `javac -h` генерує заголовок із `NativeCounter.java`.
+4. **Build native library** - `clang++` збирає `libnativecount.so` у `build/native`.
+5. **Run tests** - `./gradlew test` компілює проєкт і запускає юніт-тести
    (із `java.library.path`, що вказує на `build/native`).
-6. **Upload test report** — збереження HTML-звіту тестів як артефакту.
+6. **Upload test report** - збереження HTML-звіту тестів як артефакту.
 
 Workflow відтворює саме ті локальні перевірки, які виконуються вручну, тому
 успіх локального запуску й успіх CI означають те саме.
@@ -215,7 +215,7 @@ Workflow відтворює саме ті локальні перевірки, �
 BUILD SUCCESSFUL
 ```
 
-Звіт тестів: `tests="7" skipped="0" failures="0" errors="0"` — **усі 7 тестів
+Звіт тестів: `tests="7" skipped="0" failures="0" errors="0"` - **усі 7 тестів
 пройдено**. Запуск `Main` дав збіг результатів:
 
 ```
@@ -235,7 +235,7 @@ Results match:  true
 
 > **Залишилось виконати після виливання гілки `lab16` на GitHub:** дочекатися
 > успішного проходження workflow та додати сюди скріншот зеленого запуску
-> (вкладка *Actions* → *Java JNI CI*). У CI використовується `ubuntu-latest`
+> (вкладка *Actions* -> *Java JNI CI*). У CI використовується `ubuntu-latest`
 > із JDK 21, тому збирається `libnativecount.so` (команда з розділу 5).
 
 ---
@@ -257,7 +257,7 @@ macOS шукає файл `libnativecount.dylib`. Наслідком невід�
 `build/native/libnativecount.dylib`. Шлях `java.library.path` спрямовано на
 `build/native`. Для CI у workflow залишено Linux-варіант (`-shared -fPIC`,
 `include/linux`, `libnativecount.so`). Завдяки логічному імені `nativecount`
-той самий Java-код працює на обох платформах — JVM сама добирає потрібний
+той самий Java-код працює на обох платформах - JVM сама добирає потрібний
 суфікс файлу. Після цього і локальний запуск, і тести проходять успішно.
 
 ---
@@ -271,8 +271,8 @@ CI є обов'язковою ланкою перевірки Java-проєкт�
 `java.library.path`), і саме автоматичний запуск на `ubuntu-latest` гарантує,
 що Java-код, JNI-зв'язок і збирання бібліотеки узгоджені, а результати Java- та
 native-реалізацій збігаються. Робота показала повний цикл інтеграції: оголошення
-native-методу → `javac -h` → реалізація на C++ → збирання динамічної бібліотеки
-→ завантаження через `java.library.path` → перевірка юніт-тестами → автоматичний
+native-методу -> `javac -h` -> реалізація на C++ -> збирання динамічної бібліотеки
+-> завантаження через `java.library.path` -> перевірка юніт-тестами -> автоматичний
 запуск у GitHub Actions.
 
 ---
@@ -296,7 +296,7 @@ native-методу → `javac -h` → реалізація на C++ → зби�
    локального й віддаленого середовищ.
 7. **Чому проєкт має містити тести?** Тести фіксують очікувану поведінку й
    автоматично виявляють регресії після змін.
-8. **Локальне vs віддалене середовище?** Віддалене — «чисте» й однакове для
+8. **Локальне vs віддалене середовище?** Віддалене - «чисте» й однакове для
    всіх (фіксовані ОС, JDK, інструменти); локальне залежить від налаштувань
    конкретної машини.
 9. **Що означає native-метод?** Метод Java, оголошений ключовим словом
