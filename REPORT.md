@@ -52,11 +52,12 @@ kravets-khpi-oop-2/            (гілка lab16)
 
 ## 3. Система збірки
 
-Обрано **Gradle** (як і в попередній лабораторній task09). Файл `build.gradle`
-підключає плагіни `java` й `application`, репозиторій `mavenCentral`, залежність
-`org.junit.jupiter:junit-jupiter:5.10.2` і налаштовує запуск тестів через JUnit
-Platform. Для тестів і для запуску `Main` задається `java.library.path`, щоб JVM
-знаходила зібрану native-бібліотеку:
+Я взяв **Gradle** - ним же користувався в попередній лабі (task09), тож не
+хотілося знову розбиратися з чимось новим. У `build.gradle` я підключив плагіни
+`java` й `application`, репозиторій `mavenCentral` і одну залежність на тести -
+`org.junit.jupiter:junit-jupiter:5.10.2`; тести йдуть через JUnit Platform.
+Найважливіше тут - я окремо прописав `java.library.path`, щоб і тести, і `Main`
+знаходили зібрану native-бібліотеку:
 
 ```gradle
 test {
@@ -65,8 +66,8 @@ test {
 }
 ```
 
-У репозиторій доданий Gradle wrapper, тому збірка відтворюється командою
-`./gradlew` без потреби встановлювати Gradle окремо.
+Ще я поклав у репозиторій Gradle wrapper, тому збірку можна повторити простою
+командою `./gradlew`, навіть якщо Gradle не встановлений на машині.
 
 ---
 
@@ -245,23 +246,23 @@ Results match:  true
 
 ## 9. Технічна проблема та її усунення
 
-**Проблема (платформна залежність native-бібліотеки).** У методичних
-прикладах команда збирання native-бібліотеки наведена для Linux:
-`-shared -fPIC`, каталог заголовків `include/linux`, суфікс `.so`. Під час
-локальної збірки на **macOS** ця команда не працює: по-перше, на macOS
-платформні JNI-заголовки (`jni_md.h`) розташовані в `include/darwin`, а не
-`include/linux`, тож компіляція завершується помилкою; по-друге, навіть
-зібраний `.so` не був би знайдений, бо `System.loadLibrary("nativecount")` на
-macOS шукає файл `libnativecount.dylib`. Наслідком невідповідності стала б
-помилка `UnsatisfiedLinkError: no nativecount in java.library.path`.
+**Проблема.** Спочатку я просто взяв команду збирання бібліотеки з методички, а
+вона написана під Linux: `-shared -fPIC`, заголовки з `include/linux`, файл
+`.so`. На моєму macOS вона не зібралася. По-перше, компілятор не знайшов
+`jni_md.h` - на маку платформні заголовки лежать у `include/darwin`, а не в
+`include/linux`. По-друге, навіть якби `.so` зібрався, Java його б не підхопила:
+`System.loadLibrary("nativecount")` на macOS шукає файл `libnativecount.dylib`.
+Тобто я б отримав класичну `UnsatisfiedLinkError: no nativecount in
+java.library.path`.
 
-**Усунення.** Для локальної збірки використано macOS-варіант команди:
-прапорець `-dynamiclib`, каталог заголовків `include/darwin` і вихідний файл
-`build/native/libnativecount.dylib`. Шлях `java.library.path` спрямовано на
-`build/native`. Для CI у workflow залишено Linux-варіант (`-shared -fPIC`,
-`include/linux`, `libnativecount.so`). Завдяки логічному імені `nativecount`
-той самий Java-код працює на обох платформах - JVM сама добирає потрібний
-суфікс файлу. Після цього і локальний запуск, і тести проходять успішно.
+**Як виправив.** Для локальної збірки я перейшов на macOS-варіант команди:
+`-dynamiclib`, заголовки з `include/darwin` і файл
+`build/native/libnativecount.dylib`, а `java.library.path` направив на
+`build/native`. У workflow для CI я залишив Linux-варіант (`-shared -fPIC`,
+`include/linux`, `.so`) - там і так ubuntu. Зручно, що в коді ім'я бібліотеки
+логічне (`nativecount`), і JVM сама добудовує потрібний суфікс під кожну
+систему, тому Java-частину міняти не довелося. Після цього і локально, і в
+тестах усе запрацювало.
 
 ---
 
