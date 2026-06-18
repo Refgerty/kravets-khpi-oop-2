@@ -237,10 +237,15 @@ Results match:  true
 
 ### Перевірка в GitHub Actions
 
-> **Залишилось виконати після виливання гілки `lab16` на GitHub:** дочекатися
-> успішного проходження workflow та додати сюди скріншот зеленого запуску
-> (вкладка *Actions* -> *Java JNI CI*). У CI використовується `ubuntu-latest`
-> із JDK 21, тому збирається `libnativecount.so` (команда з розділу 5).
+Після пушу гілки `lab16` workflow «Java JNI CI» запустився автоматично і
+завершився успішно (`conclusion: success`). Збірка йшла на `ubuntu-latest` з
+JDK 21: згенеровано JNI-заголовок, зібрано `libnativecount.so`, скомпільовано
+Java-проєкт і пройшли всі 7 тестів - так само, як у мене локально.
+
+Прогон: https://github.com/Refgerty/kravets-khpi-oop-2/actions/runs/27744430610
+(дата: 18.06.2026).
+
+*(сюди вставити скріншот зеленого запуску з вкладки Actions)*
 
 ---
 
