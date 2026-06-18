@@ -1,0 +1,13 @@
+# Build output
+build/
+.gradle/
+
+# Compiled native libraries (rebuilt from native/*.cpp)
+*.so
+*.dylib
+*.dll
+
+# OS / IDE noise
+.DS_Store
+.idea/
+*.iml

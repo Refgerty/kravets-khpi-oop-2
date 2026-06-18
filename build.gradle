@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'ua.khpi.oop'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'ua.khpi.oop.kravets16.Main'
+    // The demo (and the tests) need to find the native library.
+    applicationDefaultJvmArgs = ["-Djava.library.path=${file('build/native').absolutePath}"]
+}
+
+test {
+    useJUnitPlatform()
+    // The test JVM must be able to load libnativecount.* from build/native.
+    systemProperty 'java.library.path', file('build/native').absolutePath
+}
